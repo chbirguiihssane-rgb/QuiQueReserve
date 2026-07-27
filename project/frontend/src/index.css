@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #681A15;
+  --primary-light: #8B2E28;
+  --secondary: #ebdcd9;
+  --tertiary: #F8F4EE;
+  --neutral: #faf9f6;
+  --white: #ffffff;
+  --text-dark: #1a1110;
+  --text-gray: #5c4a47;
+  --border: #ebdcd9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--white);
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+}

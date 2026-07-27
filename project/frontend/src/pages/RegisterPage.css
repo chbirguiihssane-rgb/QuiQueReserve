@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rouge:       #681A15;
+  --rouge-light: #8B2420;
+  --rouge-pale:  #f9eded;
+  --beige:       #F8F4EE;
+  --beige-mid:   #EFE8DC;
+  --white:       #ffffff;
+  --text-dark:   #1a1110;
+  --text-mid:    #5c4a47;
+  --text-light:  #9ca3af;
+}
+
+/* ── FOND PLEINE PAGE ── */
+.register-page-modal {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--beige) 0%, var(--beige-mid) 50%, #e8ddd4 100%);
+}
+.register-page-modal::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(104,26,21,0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+/* Cercles décoratifs */
+.register-bg-shapes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.reg-shape {
+  position: absolute; border-radius: 50%;
+  background: rgba(104,26,21,0.05);
+}
+.reg-shape-1 { width: 600px; height: 600px; top: -200px; right: -200px; }
+.reg-shape-2 { width: 400px; height: 400px; bottom: -120px; left: -120px; }
+
+/* ── CARTE MODALE ── */
+.register-modal-card {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 560px;
+  background: var(--white);
+  border-radius: 28px;
+  box-shadow:
+    0 2px 4px rgba(104,26,21,0.04),
+    0 8px 24px rgba(104,26,21,0.08),
+    0 32px 64px rgba(104,26,21,0.13);
+  border: 1px solid rgba(104,26,21,0.08);
+  overflow: hidden;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── EN-TÊTE ROUGE ── */
+.register-card-header {
+  background: linear-gradient(135deg, var(--rouge) 0%, var(--rouge-light) 100%);
+  padding: 32px 40px 26px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.register-card-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.register-logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; margin-bottom: 16px;
+  position: relative; z-index: 1;
+}
+.register-logo .logo-icon {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.3rem; color: var(--white);
+}
+.register-logo span:last-child {
+  font-size: 1.2rem; font-weight: 800; color: var(--white);
+}
+.register-card-header h2 {
+  font-size: 1.55rem; font-weight: 900;
+  color: var(--white); margin-bottom: 5px;
+  position: relative; z-index: 1; letter-spacing: -0.3px;
+}
+.register-card-header p {
+  font-size: 0.86rem; color: rgba(255,255,255,0.75);
+  position: relative; z-index: 1; line-height: 1.5;
+}
+
+/* ── SÉLECTEUR DE RÔLE DANS LE HEADER ── */
+.register-role-tabs {
+  display: flex; gap: 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 14px; padding: 5px;
+  margin-top: 18px;
+  position: relative; z-index: 1;
+}
+.role-tab {
+  flex: 1; padding: 10px 12px;
+  background: transparent; border: none;
+  border-radius: 10px; cursor: pointer;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem; font-weight: 600;
+  font-family: inherit; transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.role-tab.active {
+  background: var(--white);
+  color: var(--rouge);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.role-tab:not(.active):hover {
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+}
+
+/* ── CORPS ── */
+.register-card-body {
+  padding: 28px 40px 36px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.register-card-body::-webkit-scrollbar { width: 4px; }
+.register-card-body::-webkit-scrollbar-track { background: transparent; }
+.register-card-body::-webkit-scrollbar-thumb { background: var(--beige-mid); border-radius: 4px; }
+
+/* ── ALERTE ── */
+.alert {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 12px;
+  font-size: 0.84rem; margin-bottom: 18px;
+}
+.alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+/* ── FORMULAIRE ── */
+.register-form { display: flex; flex-direction: column; gap: 0; }
+
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 14px;
+}
+.form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.full-width { margin-bottom: 14px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+
+.form-group label {
+  font-size: 0.8rem; font-weight: 600; color: var(--text-dark);
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="tel"],
+.register-form input[type="password"],
+.register-form select,
+.register-form textarea {
+  width: 100%; padding: 12px 14px;
+  background: #faf9f6; border: 1.5px solid #e2dddb;
+  border-radius: 12px; color: var(--text-dark);
+  font-size: 0.88rem; outline: none;
+  transition: all 0.25s; font-family: inherit;
+}
+.register-form input:focus,
+.register-form select:focus,
+.register-form textarea:focus {
+  border-color: var(--rouge);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(104,26,21,0.08);
+}
+.register-form input::placeholder,
+.register-form textarea::placeholder { color: var(--text-light); }
+
+.register-form select {
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235c4a47' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  background-size: 15px; padding-right: 36px;
+}
+.register-form textarea { resize: vertical; min-height: 90px; }
+
+/* File upload */
+.file-input-wrapper { position: relative; }
+.file-input-wrapper input[type="file"] {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.file-label {
+  display: flex; align-items: center; gap: 9px;
+  padding: 11px 14px; background: #faf9f6;
+  border: 1.5px dashed #c4b9b6; border-radius: 12px;
+  color: var(--text-mid); font-size: 0.8rem;
+  cursor: pointer; transition: all 0.25s;
+}
+.file-label:hover { border-color: var(--rouge); background: var(--rouge-pale); color: var(--rouge); }
+.file-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Bouton submit */
+.btn-register {
+  width: 100%; padding: 14px; border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--rouge), var(--rouge-light));
+  color: var(--white); font-size: 0.96rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 6px; font-family: inherit; letter-spacing: 0.2px;
+}
+.btn-register:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(104,26,21,0.38);
+}
+.btn-register:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Footer */
+.form-footer {
+  text-align: center; color: var(--text-mid);
+  font-size: 0.86rem; margin-top: 18px;
+}
+.form-footer a { color: var(--rouge); text-decoration: none; font-weight: 700; }
+.form-footer a:hover { text-decoration: underline; }
+
+/* Spinner */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: var(--white);
+  border-radius: 50%; animation: spin 0.65s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Modal commission */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,17,16,0.65);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; padding: 20px;
+}
+.modal-commission {
+  background: var(--white); border-radius: 24px; padding: 36px;
+  max-width: 460px; width: 100%;
+  box-shadow: 0 30px 60px rgba(104,26,21,0.2);
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-icon { text-align: center; margin-bottom: 14px; }
+.modal-commission h3 {
+  text-align: center; color: var(--text-dark);
+  font-size: 1.3rem; font-weight: 800; margin-bottom: 22px;
+}
+.commission-details { display: flex; flex-direction: column; gap: 16px; margin-bottom: 26px; }
+.commission-item { display: flex; gap: 12px; align-items: flex-start; }
+.commission-item svg { color: var(--rouge); flex-shrink: 0; margin-top: 2px; }
+.commission-item strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+.commission-item p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; margin: 0; }
+
+.modal-actions { display: flex; gap: 10px; }
+.btn-cancel {
+  flex: 1; padding: 12px; border: 1.5px solid #e2dddb;
+  border-radius: 12px; background: transparent;
+  color: var(--text-mid); font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.btn-cancel:hover { background: var(--beige); color: var(--text-dark); }
+.btn-accept {
+  flex: 1.5; padding: 12px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, var(--rouge), var(--rouge-light));
+  color: var(--white); font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; font-family: inherit;
+}
+.btn-accept:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(104,26,21,0.36); }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .register-page-modal { padding: 16px; }
+  .register-card-header { padding: 24px 20px 20px; }
+  .register-card-body { padding: 20px 20px 28px; max-height: none; }
+  .register-modal-card { border-radius: 22px; }
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .register-role-tabs { gap: 6px; }
+}

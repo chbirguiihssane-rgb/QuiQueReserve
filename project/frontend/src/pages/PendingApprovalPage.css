@@ -1,0 +1,103 @@
+.pending-page {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--beige, #F8F4EE);
+  position: relative; overflow: hidden; padding: 40px 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.pending-bg-shapes {
+  display: none;
+}
+
+.pending-container {
+  max-width: 540px; width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2dddb;
+  border-radius: 24px; padding: 48px 40px;
+  text-align: center;
+  animation: fadeInUp 0.6s ease;
+  box-shadow: 0 20px 50px rgba(104,26,21,0.06);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pending-icon { margin-bottom: 24px; animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.05); opacity: 0.8; }
+}
+
+.pending-container h1 { font-size: 1.6rem; font-weight: 850; color: #1a1110; margin: 0 0 12px 0; }
+
+.pending-msg { color: #5c4a47; font-size: 0.92rem; line-height: 1.6; margin: 0 0 24px 0; }
+
+.pending-alert {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px;
+  background: #fef9c3;
+  border: 1px solid #fef08a;
+  border-radius: 12px; margin-bottom: 32px; text-align: left;
+}
+.pending-alert svg { flex-shrink: 0; margin-top: 2px; }
+.pending-alert span { color: #854d0e; font-size: 0.85rem; line-height: 1.5; }
+
+.pending-steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; text-align: left; }
+
+.pending-step { display: flex; align-items: flex-start; gap: 14px; }
+
+.step-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 0.82rem; font-weight: 700;
+}
+
+.pending-step.done .step-dot {
+  background: #dcfce7;
+  border: 2px solid #22c55e; color: #166534;
+}
+
+.step-dot.waiting {
+  background: #fef9c3;
+  border: 2px solid #eab308; position: relative;
+}
+
+.step-dot.waiting span {
+  width: 10px; height: 10px;
+  background: #eab308; border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.step-dot.inactive {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1; color: #94a3b8;
+}
+
+.pending-step strong { display: block; color: #1a1110; font-size: 0.9rem; margin-bottom: 3px; }
+.pending-step p { color: #5c4a47; font-size: 0.82rem; margin: 0; line-height: 1.4; }
+
+.pending-actions { display: flex; gap: 12px; }
+
+.btn-home {
+  flex: 1; display: flex; align-items: center;
+  justify-content: center; gap: 8px; padding: 13px;
+  background: linear-gradient(135deg, #681A15, #8B2420);
+  color: #fff; text-decoration: none; border-radius: 12px;
+  font-size: 0.88rem; font-weight: 700; transition: all 0.3s;
+}
+.btn-home:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(104,26,21,0.4); }
+
+.btn-logout {
+  flex: 1; display: flex; align-items: center;
+  justify-content: center; gap: 8px; padding: 13px;
+  background: transparent; border: 1px solid #cbd5e1;
+  color: #5c4a47; border-radius: 12px; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: inherit;
+}
+.btn-logout:hover { background: #f1f5f9; color: #1a1110; }
